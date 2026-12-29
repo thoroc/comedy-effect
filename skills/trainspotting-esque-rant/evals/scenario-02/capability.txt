@@ -1,0 +1,1 @@
+Tests whether the agent works out who loses in a post and rants from that side.

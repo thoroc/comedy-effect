@@ -28,5 +28,3 @@ A plugin of comedy writing skills. The whole repository is the plugin: every har
 1. Create `skills/<name>/SKILL.md`. The frontmatter `name` equals the folder name, and the description is at most 1024 characters.
 2. Add `evals/` in the layout the other skills use, and list the skill in `README.md`.
 3. Run `mise run check`. The auditor must grade the skill B or better.
-
-`scripts/audit-exempt.txt` names the skills let through below B. Take a skill off the list once it passes, and do not add one to get a build green.

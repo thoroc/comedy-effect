@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Grades every skill with pantheon-skill-auditor. A structure error or a grade below B fails, except for the
-# skills named in scripts/audit-exempt.txt, whose grade is only reported.
+# Grades every skill with pantheon-skill-auditor. A structure error or a grade below B fails.
 set -euo pipefail
 
 failed=0
@@ -17,12 +16,8 @@ for dir in skills/*/; do
 	case "$grade" in
 	A | A+ | B | B+) echo "$grade  $name" ;;
 	*)
-		if grep -qxF "$name" scripts/audit-exempt.txt; then
-			echo "$grade  $name (exempt)"
-		else
-			echo "$grade  $name: below B"
-			failed=1
-		fi
+		echo "$grade  $name: below B"
+		failed=1
 		;;
 	esac
 done
