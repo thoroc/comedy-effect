@@ -82,6 +82,6 @@ How the repository is laid out, and how to add a skill, is in [AGENTS.md](AGENTS
 
 ## Credits
 
-All the skills except `trainspotting-esque-rant` come from [pantheon-org/tekhne](https://github.com/pantheon-org/tekhne/tree/main/skills/comedy). The repository's tooling is rendered by [pantheon-scaffold](https://github.com/pantheon-org/pantheon-scaffold).
+All the skills except `trainspotting-esque-rant` were moved here from [pantheon-org/tekhne](https://github.com/pantheon-org/tekhne/tree/c8416e9cfaedbfdee50f0a8575d0a27fac3fd47c/skills/comedy). The repository's tooling is rendered by [pantheon-scaffold](https://github.com/pantheon-org/pantheon-scaffold).
 
 Licence: MIT.
