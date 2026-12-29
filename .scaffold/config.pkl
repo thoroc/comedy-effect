@@ -1,0 +1,31 @@
+// `pantheon-scaffold upgrade` edits the amends line and the imports of the package. Everything else is ours.
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/Config.pkl"
+
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/Builtins.pkl"
+
+options {
+  ecosystem = "typescript"
+  // The skills Builtin grades one named skill. This repository ships several, so the audit task grades them all.
+  skills = false
+  binary = false
+  reviewBot = "pr-agent"
+  updater = "renovate"
+  dependencyDashboard = true
+  // The organisation's App is not installed on this account: the workflows that need it stay green and do nothing until it is.
+  appCredentials = "optional"
+  seedReleaseVersion = "0.1.0"
+  miseTasks { new { name = "validate" }; new { name = "audit" }; new { name = "lint" } }
+}
+
+workflows {
+  ...Builtins.standardWorkflows(options)
+  ["upgrade-scaffold"] = Builtins.upgradeWorkflow(options)
+}
+
+files {
+  ...Builtins.standardFiles(options)
+  ...Builtins.baseFiles(options)
+  ...Builtins.toolingFiles(options)
+  ...Builtins.miseFiles(options)
+  ...Builtins.hkFiles(options)
+}

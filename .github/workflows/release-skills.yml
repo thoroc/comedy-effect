@@ -1,0 +1,28 @@
+# Attaches the zip of every skill to a published release, so the web apps can be given one without a checkout.
+name: "Release: Skill zips"
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: release-skills-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+jobs:
+  attach:
+    name: Attach the skill zips
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # upload the release assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pack the skills
+        run: bash scripts/pack.sh
+      - name: Upload the zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/*.zip --clobber --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,26 @@
+# This repository's own tools and tasks. The scaffold's pins and settings are in .mise.toml, which it owns.
+
+[tools]
+bun = "1.4.2"
+# Grades every skill (tasks.audit). The version the scaffold pins in its own audit workflow.
+"github:pantheon-org/pantheon-skill-auditor" = "0.3.1"
+
+[tasks.validate]
+description = "Check that the plugin manifests agree and every skill is well formed"
+run = "bun scripts/validate.ts"
+
+[tasks.audit]
+description = "Grade every skill with pantheon-skill-auditor (B is the floor)"
+run = "bash scripts/audit.sh"
+
+[tasks.lint]
+description = "Lint the repository's own Markdown, the scripts and the agent files"
+run = ["rumdl check .", "shellcheck scripts/*.sh", "agnix -c .agnix.toml ."]
+
+[tasks.pack]
+description = "Build one zip per committed skill in dist/, for upload to the web apps"
+run = "bash scripts/pack.sh"
+
+[tasks.check]
+description = "Every gate, as CI runs it"
+depends = ["validate", "audit", "lint"]

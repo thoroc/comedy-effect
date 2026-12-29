@@ -1,0 +1,42 @@
+# Keeps one rolling release PR up to date on every push to main (the version, plus
+# CHANGELOG.md, from conventional commits). When that PR is merged the same run
+# creates the vX.Y.Z tag and the GitHub Release.
+#
+# Uses the pantheon-ai-bot App token because a tag created with GITHUB_TOKEN does not
+# trigger other workflows. Needs the secret GH_APP_PRIVATE_KEY.
+name: 'Release: Pull request'
+'on':
+  push:
+    branches:
+    - main
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+jobs:
+  release-please:
+    name: Update release PR and tag releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      APP_CONFIGURED: ${{ secrets.GH_APP_PRIVATE_KEY != '' }}
+    steps:
+    - if: env.APP_CONFIGURED != 'true'
+      run: echo "::notice::pantheon-ai-bot app not configured, nothing done"
+    - name: Mint pantheon-ai-bot token
+      id: app-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      if: env.APP_CONFIGURED == 'true'
+      with:
+        client-id: Iv23ligzn16vkDCWfHgc
+        private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        permission-contents: write
+        permission-pull-requests: write
+    - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+      if: env.APP_CONFIGURED == 'true'
+      with:
+        token: ${{ steps.app-token.outputs.token }}
+        config-file: .github/release-please-config.json
+        manifest-file: .github/release-please-manifest.json

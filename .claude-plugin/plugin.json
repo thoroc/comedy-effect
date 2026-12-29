@@ -1,0 +1,9 @@
+{
+  "name": "comedy-effect",
+  "description": "Original comedy and satire writing skills: Python-esque sketches, deadpan interviews, media satire, mockumentary, cringe, stand-up and sweary Scottish rants.",
+  "author": { "name": "thoroc", "url": "https://github.com/thoroc" },
+  "homepage": "https://github.com/thoroc/comedy-effect",
+  "repository": "https://github.com/thoroc/comedy-effect",
+  "license": "MIT",
+  "keywords": ["comedy", "satire", "writing", "sketch", "stand-up"]
+}

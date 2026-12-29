@@ -1,0 +1,53 @@
+# Mondays: squash-merges the open release-please PR so a release lands without a
+# human clicking merge. The merge runs under the pantheon-ai-bot App token so the
+# push to main fires release-please.yml, which then tags the version. It refuses to
+# merge while a CI workflow's latest run on main is not green.
+# Ported from pantheon-org/tekhne. Needs the secret GH_APP_PRIVATE_KEY.
+name: 'Release: Auto-merge'
+'on':
+  schedule:
+  - cron: 37 8 * * 1
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: release-automerge
+  cancel-in-progress: false
+jobs:
+  automerge:
+    name: Merge open release PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+      actions: read
+    timeout-minutes: 30
+    env:
+      APP_CONFIGURED: ${{ secrets.GH_APP_PRIVATE_KEY != '' }}
+    steps:
+    - if: env.APP_CONFIGURED != 'true'
+      run: echo "::notice::pantheon-ai-bot app not configured, nothing done"
+    - name: Mint pantheon-ai-bot token
+      id: app-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      if: env.APP_CONFIGURED == 'true'
+      with:
+        client-id: Iv23ligzn16vkDCWfHgc
+        private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        permission-contents: write
+        permission-pull-requests: write
+    - name: Checkout scripts
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      if: env.APP_CONFIGURED == 'true'
+      with:
+        persist-credentials: false
+        sparse-checkout: .github/scripts
+    - name: Merge open release-please PR
+      if: env.APP_CONFIGURED == 'true'
+      run: bash .github/scripts/release-automerge.sh
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        GH_REPO: ${{ github.repository }}
+        CHECKS_TOKEN: ${{ github.token }}

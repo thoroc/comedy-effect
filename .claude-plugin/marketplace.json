@@ -1,0 +1,13 @@
+{
+  "name": "comedy-effect",
+  "description": "Comedy and satire writing skills",
+  "owner": { "name": "thoroc" },
+  "plugins": [
+    {
+      "name": "comedy-effect",
+      "source": "./",
+      "description": "Original comedy and satire writing skills: Python-esque sketches, deadpan interviews, media satire, mockumentary, cringe, stand-up and sweary Scottish rants.",
+      "category": "writing"
+    }
+  ]
+}
