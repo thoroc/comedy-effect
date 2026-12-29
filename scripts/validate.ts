@@ -2,6 +2,7 @@
 // is one all of them accept. Run with `mise run validate`.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { YAML } from "bun";
 
 const problems: string[] = [];
 const fail = (where: string, what: string) => problems.push(`${where}: ${what}`);
@@ -45,7 +46,7 @@ for (const name of skills) {
     fail(file, "no frontmatter");
     continue;
   }
-  const meta = Bun.YAML.parse(block) as Record<string, unknown>;
+  const meta = YAML.parse(block) as Record<string, unknown>;
   const description = String(meta.description ?? "");
   if (meta.name !== name) fail(file, `name is ${meta.name}, the folder is ${name}`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64) fail(file, "name must be kebab-case, 64 characters at most");

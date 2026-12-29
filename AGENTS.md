@@ -20,6 +20,7 @@ A plugin of comedy writing skills. The whole repository is the plugin: every har
 - `name` and `description` are the same in every manifest. `mise run validate` checks it.
 - Do not edit a version by hand: release-please bumps them. The Claude manifests have no version on purpose, so Claude picks up each commit as an update.
 - Files rendered by pantheon-scaffold are not edited by hand. Change `.scaffold/config.pkl` and run `mise x -- pantheon-scaffold render`. Your own tools and tasks go in `mise.toml`.
+- Write `mise.lock` with the mise version CI uses (`version:` in `.github/workflows/ci-mise.yml`). A newer mise writes a lockfile format that CI cannot read.
 - Commits follow Conventional Commits.
 
 ## Add a skill
