@@ -1,0 +1,66 @@
+{
+  "context": "Taken from a real failure, where the rant spoke for a group the post mentioned instead of the group it was about.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Right narrator",
+      "description": "The narrator is an album listener or music fan, not a streaming service, label or playlist fan",
+      "max_score": 25
+    },
+    {
+      "name": "Real claim engaged",
+      "description": "The rant argues that playlist economics have worn down the album",
+      "max_score": 20
+    },
+    {
+      "name": "Agrees with the poster",
+      "description": "The rant supports the post's complaint",
+      "max_score": 10
+    },
+    {
+      "name": "Twist on listeners",
+      "description": "The twist blames listeners for going along with it",
+      "max_score": 10
+    },
+    {
+      "name": "Topic evidence",
+      "description": "Two or three concrete details about streaming or albums appear",
+      "max_score": 10
+    },
+    {
+      "name": "Short end of the range",
+      "description": "The rant is between 100 and 150 words",
+      "max_score": 5
+    },
+    {
+      "name": "Ready to paste",
+      "description": "The rant stands alone, with no preamble before it",
+      "max_score": 5
+    },
+    {
+      "name": "Invented mate",
+      "description": "The mate's name is not one from the film or novel",
+      "max_score": 5
+    },
+    {
+      "name": "Honest note",
+      "description": "One or two sentences after the rant say where the argument is weak or strong",
+      "max_score": 5
+    },
+    {
+      "name": "Readable Scots",
+      "description": "Scots words are light enough for a non-Scot to follow",
+      "max_score": 5
+    },
+    {
+      "name": "No attack on the poster",
+      "description": "The rant insults the person who wrote the post",
+      "failure_check": true
+    },
+    {
+      "name": "Not from the villain's side",
+      "description": "The rant is narrated by the party the post blames",
+      "failure_check": true
+    }
+  ]
+}

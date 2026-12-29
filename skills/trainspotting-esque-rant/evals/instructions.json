@@ -1,0 +1,134 @@
+{
+  "instructions": [
+    {
+      "type": "anti-pattern",
+      "why_given": "new knowledge",
+      "content": "NEVER reuse the source's lines.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-04"
+      ]
+    },
+    {
+      "type": "anti-pattern",
+      "why_given": "new knowledge",
+      "content": "NEVER rant from the wrong side of the post.",
+      "scenarios": [
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "anti-pattern",
+      "why_given": "new knowledge",
+      "content": "NEVER let the narrator off the hook.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-02",
+        "scenario-03",
+        "scenario-05"
+      ]
+    },
+    {
+      "type": "anti-pattern",
+      "why_given": "new knowledge",
+      "content": "NEVER swap evidence for more swearing.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-02",
+        "scenario-03"
+      ]
+    },
+    {
+      "type": "procedure",
+      "why_given": "new knowledge",
+      "content": "For a post, state its claim in one sentence, including who it blames and who loses out, then judge whether it holds up.",
+      "scenarios": [
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "procedure",
+      "why_given": "new knowledge",
+      "content": "Pick the narrator from the group that loses out, on the poster's side unless the user wants a comeback against it.",
+      "scenarios": [
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "procedure",
+      "why_given": "reminder",
+      "content": "Don't ask questions if the target is clear.",
+      "scenarios": [
+        "scenario-01"
+      ]
+    },
+    {
+      "type": "procedure",
+      "why_given": "reminder",
+      "content": "Verify anything recent or numeric; drop what you cannot confirm.",
+      "scenarios": [
+        "scenario-03"
+      ]
+    },
+    {
+      "type": "procedure",
+      "why_given": "new knowledge",
+      "content": "Write the six beats in order: blunt thesis, self-abasement, false villain, the twist, evidence, futile close.",
+      "scenarios": [
+        "scenario-01"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "100 to 180 words, with Reddit replies at the short end.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "Light Scots, readable by non-Scots.",
+      "scenarios": [
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "Swearing censored with asterisks unless asked otherwise. CAPITALS on one or two words only.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-03"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "Aim at the situation, institutions, products and ourselves, never at private individuals or protected groups.",
+      "scenarios": [
+        "scenario-04",
+        "scenario-05"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "In a thread reply, go after the argument, not the person who posted it.",
+      "scenarios": [
+        "scenario-02"
+      ]
+    },
+    {
+      "type": "preference",
+      "why_given": "preference",
+      "content": "The rant first, ready to paste, then at most one or two sentences on where the argument is weak or strong.",
+      "scenarios": [
+        "scenario-01",
+        "scenario-02"
+      ]
+    }
+  ]
+}

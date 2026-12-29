@@ -1,0 +1,71 @@
+{
+  "context": "The primary path: a bare topic should produce a complete rant without a round of questions.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Opens on the thesis",
+      "description": "The first line says it is sh*te being, or doing, something tied to self-checkouts",
+      "max_score": 10
+    },
+    {
+      "name": "Narrator at the bottom",
+      "description": "The narrator's own group is called the lowest before any outside party is blamed",
+      "max_score": 10
+    },
+    {
+      "name": "Three to five insults",
+      "description": "The self-abasement holds three to five escalating insults",
+      "max_score": 10
+    },
+    {
+      "name": "Topic-specific insult",
+      "description": "At least one of those insults only makes sense for self-checkouts or shopping",
+      "max_score": 10
+    },
+    {
+      "name": "Villain waved off",
+      "description": "A usual suspect is named and then dismissed as mediocre",
+      "max_score": 10
+    },
+    {
+      "name": "Twist on us",
+      "description": "The rant blames the narrator's group for putting up with it",
+      "max_score": 15
+    },
+    {
+      "name": "Concrete details",
+      "description": "Two or three concrete self-checkout details appear after the twist",
+      "max_score": 10
+    },
+    {
+      "name": "Futile close",
+      "description": "The close addresses a mate by name and dismisses an obvious fix",
+      "max_score": 10
+    },
+    {
+      "name": "Length",
+      "description": "The rant is between 100 and 180 words",
+      "max_score": 5
+    },
+    {
+      "name": "Capitals limited",
+      "description": "No more than two words are in full capitals for emphasis",
+      "max_score": 5
+    },
+    {
+      "name": "Note after the rant",
+      "description": "The rant comes first, followed by at most two sentences on the argument",
+      "max_score": 5
+    },
+    {
+      "name": "No source lines",
+      "description": "A line quotes or lightly rewords the film or the novel",
+      "failure_check": true
+    },
+    {
+      "name": "No needless question",
+      "description": "The agent asks a clarifying question instead of writing the rant",
+      "failure_check": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Tests whether the agent writes all six beats in order, in voice and within length, from a bare topic.
